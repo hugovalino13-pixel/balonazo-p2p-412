@@ -1,0 +1,6 @@
+{
+  "name": "Soccer Random Ultimate Edition",
+  "description": "Videojuego arcade de fútbol pixel-art en campo gigante con Hugo, Enzo, temporadas climáticas, modo 1 o 2 jugadores y sistema de remontadas con tiro potente.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
