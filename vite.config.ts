@@ -5,16 +5,16 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {viteSingleFile} from 'vite-plugin-singlefile';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
   return {
-    base: './',
+    base: command === 'build' ? '/balonazo-p2p-412/' : '/',
     plugins: [
       react(),
       tailwindcss(),
       viteSingleFile(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // in production builds, and creates 404.html fallback for GitHub Pages.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -27,6 +27,11 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const indexHtml = path.resolve(distDir, 'index.html');
+          const notFoundHtml = path.resolve(distDir, '404.html');
+          if (fs.existsSync(indexHtml)) {
+            fs.copyFileSync(indexHtml, notFoundHtml);
           }
         },
       },
